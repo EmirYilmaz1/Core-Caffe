@@ -1,0 +1,12 @@
+{
+  "name": "core-caffe",
+  "description": "A cozy little coffee shop behind your chat, where Claude and its subagents are the guests.",
+  "owner": { "name": "Emir Yilmaz" },
+  "plugins": [
+    {
+      "name": "core-caffe",
+      "source": "./",
+      "description": "Shows Claude and its subagents at work as guests in a small coffee shop. Type /cafe."
+    }
+  ]
+}

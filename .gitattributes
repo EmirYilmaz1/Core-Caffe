@@ -1,0 +1,9 @@
+# Tests and hooks/life.ts are read as text, and drawings count characters: the same line ends everywhere.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.wav binary
+*.rgb binary
+*.bin binary

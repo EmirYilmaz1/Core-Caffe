@@ -1,0 +1,10 @@
+{
+  "name": "core-caffe",
+  "version": "1.0.0",
+  "description": "A cozy little coffee shop behind your chat, where Claude and its subagents are the guests.",
+  "author": { "name": "Emir Yilmaz" },
+  "license": "MIT",
+  "engines": { "claude-code": ">=2.1.337" },
+  "types": "./types/index.d.ts",
+  "network": { "hosts": ["api.open-meteo.com", "geocoding-api.open-meteo.com"] }
+}
