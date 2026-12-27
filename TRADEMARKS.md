@@ -1,7 +1,7 @@
 # The name and the logo
 
 The [MIT license](LICENSE) covers the code and the drawings of the café. It does not cover the name
-"Core Caffe" and the logo (`docs/logo.svg` and `docs/logo-dark.svg`).
+"Core Caffe" and the logo ([for light](docs/logo.svg) and [for dark](docs/logo-dark.svg) pages).
 They belong to Emir Yilmaz, and all rights in them are reserved.
 
 **You may, without asking**

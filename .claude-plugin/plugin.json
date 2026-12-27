@@ -1,6 +1,6 @@
 {
   "name": "core-caffe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A cozy little coffee shop behind your chat, where Claude and its subagents are the guests.",
   "author": { "name": "Emir Yilmaz" },
   "license": "MIT",

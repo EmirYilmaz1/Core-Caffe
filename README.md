@@ -16,7 +16,8 @@
   <a href="#make-it-yours">Make it yours</a> ·
   <a href="#in-a-terminal">In a terminal</a> ·
   <a href="#what-you-can-type">Commands</a> ·
-  <a href="#privacy">Privacy</a>
+  <a href="#privacy">Privacy</a> ·
+  <a href="#help">Help</a>
 </p>
 
 ![Someone types /cafe in Claude Code, and a small, warm café appears behind the conversation. The barista waves. They ask for something, and the subagents walk in through the door, sit down and get to work, with signs for what they do. Then the café changes: cherry blossom, a bamboo garden, New Year with fireworks, a moon in space and a neon city](docs/cafe.webp)
@@ -93,7 +94,7 @@ terminal it opens [next to it](#in-a-terminal). `/cafe off` closes it again.
 
 ## Make it yours
 
-![The café in four themes: New Year with fireworks over snowy firs, autumn on a sunny morning, a moon far out in space, and a neon city at night](docs/themes.webp)
+![One café in six themes side by side, from a beach by day to a town under the moon, while Claude and the subagents work in it. A cat waves. Below stand a cat, a dog, a penguin, Mocha and two looks for Claude, with the words Make it yours](docs/yours.webp)
 
 `/cafe design` opens the menu of the café. You choose
 
@@ -107,6 +108,8 @@ terminal it opens [next to it](#in-a-terminal). `/cafe off` closes it again.
 - **a pet:** a cat, a dog, a penguin, or Mocha, our little coffee bean,
 - **a record** for the record player, and the place to see the café from,
 - **the weather** of your city outside the window, and a birthday.
+
+![The café in four themes: New Year with fireworks over snowy firs, autumn on a sunny morning, a moon far out in space, and a neon city at night](docs/themes.webp)
 
 ![The menu board of the café, once with pictures of the ready-made cafés, and once with the page for how Claude looks. The names of the pages stand on the left](docs/design.webp)
 
@@ -123,7 +126,7 @@ the window is at least 110 columns wide. `/cafe` closes it, and it stays closed 
 
 ## Send a postcard
 
-<p align="center"><img src="docs/postcard.webp" width="560" alt="A postcard of the café at night with a stamp that shows the cat, a postmark with the date, and the words Greetings from the café"></p>
+![A postcard of the café at night with a stamp that shows the cat, a postmark with the date, and the words Greetings from the café](docs/postcard.webp)
 
 `/cafe postcard` makes a postcard of your café as it is right now, and copies it, so that you can
 paste it anywhere. It shows who is there, your pet and the date, but no names, files or words of the
@@ -168,7 +171,8 @@ names. Setting up those tools, and what they cost, is between you and their make
 The mod watches what Claude and its subagents do, and sends Claude what you write in
 its field. When Claude calls another AI, it reads that one call to show who was asked what,
 but nothing that the other program keeps on your disk. It does not change prompts, tool
-calls or permissions.
+calls or permissions. [What it can do, exactly](#what-it-can-do-exactly) lists every program, address and
+prompt.
 
 - **What you write:** while you type, the café only notices that a key was pressed, to turn the
   lights back on. The messages you send and the answers to them it does read, on your computer: to
@@ -190,11 +194,11 @@ calls or permissions.
   and the name of the helper or the first 80 characters of what you asked. The list starts again with
   the first job that is finished on another day.
 
-<details>
-<summary><b>What the four buttons of the panel do on Windows</b></summary>
+### What it can do, exactly
 
-On Windows the panel has four buttons above the field. They each run a short PowerShell script, only when you
-press them (see `hooks/windows.js`):
+**Programs it runs.** None on a Mac or on Linux. On Windows it runs `powershell.exe`, with a hidden window and
+one of four short scripts that are written out in [hooks/windows.js](hooks/windows.js). It does that only when you press
+one of these buttons above the field of the panel, or type `/cafe postcard`:
 
 - **Add photo** opens a window to choose files and makes small copies to show.
 - **Paste photo** reads the picture on the clipboard, and saves it in
@@ -204,12 +208,34 @@ press them (see `hooks/windows.js`):
   language of your keyboard, and Microsoft's online service turns the speech into text.
 - **Share the café**, like `/cafe postcard`, writes a page with the postcard to `%TEMP%`, and lets
   Microsoft Edge, or Google Chrome, take a picture of it without a window and with an empty
-  profile. Both are deleted again. The picture stays in the folder `Core Caffe` in your pictures.
+  profile. Both are deleted again. The picture is copied, and stays in the folder `Core Caffe` in your pictures.
 
-Claude gets the path of a photo and opens it with its own Read tool, so it may ask you
-for permission first.
+It installs nothing and downloads no code.
 
-</details>
+**Addresses it contacts.** Two, both of Open-Meteo, and only after you have typed a city:
+
+| Address | What it gets |
+|---|---|
+| `https://geocoding-api.open-meteo.com/v1/search` | The city as you typed it, and the language of the café |
+| `https://api.open-meteo.com/v1/forecast` | The coordinates of that city, rounded to one decimal |
+
+**What it puts in prompts.** Nothing by itself. It sends a prompt to Claude, or a message to a subagent, only
+when you press a button or Enter, and then as if you had typed it:
+
+- what you wrote in the field of the panel, or on the napkin,
+- for each photo you added, a line `Photo:` with its path. Claude opens it with its own Read tool, so
+  it may ask you for permission first. A photo without words gets "Look at this photo",
+- "Go on where you left off.", when you press *Continue* after a usage limit.
+
+These two sentences are in the language of the café.
+
+**What it decides about permissions.** Nothing. The mod is told when Claude asks for your permission, so
+that it can put up the yellow sign. It passes the request on as it came, and never allows or refuses one. The same
+goes for tool calls and for new subagents. It does not touch the permission mode or Remote Control.
+
+**What it reads from your system.** The path of the folder for temporary files, and for the postcard the folders
+in which Edge and Chrome are installed. It does not look for keys, passwords or tokens. The "tokens" in its code
+are the ones that a job took.
 
 ## Update and remove
 
@@ -240,6 +266,13 @@ language. To correct one, change its file in [`languages/`](languages). To add o
 translate the right side of `texts`. `commonWords` are about 15 short words that people
 write all the time, and `ownLetters` the letters no other language has. By these the café
 recognises the language. There is nothing else to register.
+
+## Help
+
+Something is broken, or you have a question or an idea? Open an
+[issue](https://github.com/EmirYilmaz1/Core-Caffe/issues). It helps to say which system you use, what
+`/status` shows as the version, and whether you are in the app or in a terminal. Issues are public, so leave out
+anything private. If you have found a security problem, please write only that you have found one, without the details.
 
 ## Code
 
